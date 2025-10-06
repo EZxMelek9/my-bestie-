@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Music Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="music-player">
+      <h1>Music Player</h1>
+      
+      <div class="album-cover">
+        <img src="album1.jpg" alt="Album Cover" id="albumCover">
+      </div>
+      <audio id="audioPlayer" preload="auto"></audio>
+      <div class="song-details">
+        <h2 id="songTitle">Love Is</h2>
+        <p id="artistName">Zemen Band</p>
+      </div>
+      
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar">
+          <div class="progress" id="progress"></div>
+        </div>
+        <div class="time-display">
+          <span id="currentTime">0:09</span>
+          <span id="totalTime">3:17</span>
+        </div>
+      </div>
+      
+      <div class="controls">
+        <button id="prevBtn" class="control-btn">◀◀</button>
+        <button id="playBtn" class="control-btn">▶</button>
+        <button id="nextBtn" class="control-btn">▶▶</button>
+        <button id="playlistBtn" class="control-btn">≡</button>
+      </div>
+      
+      <!-- Lyrics section removed as requested -->
+      
+      <div class="playlist">
+        <h3>Playlist</h3>
+        <ul id="playlistItems">
+          <!-- Playlist items will be added dynamically via JavaScript -->
+        </ul>
+      </div>
+      
+      <div class="navigation-buttons">
+        <a href="../posta/posta.html" class="nav-btn">Back</a>
+      </div>
+    </div>
+  </div>
+  
+  <audio id="audioPlayer"></audio>
+  
+  <script src="script.js"></script>
+</body>
+</html>

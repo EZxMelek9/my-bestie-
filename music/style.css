@@ -1,0 +1,359 @@
+body {
+  background-image: url('bg.jpg');
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+}
+
+h1 {
+  color: #fff;
+  margin: 20px 0;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  padding: 0 20px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+  font-weight: normal;
+}
+
+.music-player {
+  background: rgba(165, 126, 138, 0.63);
+  padding: 20px;
+  top: -80px;
+  width: 300px;
+  max-width: 90%;
+  height: auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: visible;
+}
+
+.album-cover {
+  width: 200px;
+  height: 200px;
+  margin: 10px auto;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.album-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.album-cover img:hover {
+  transform: scale(1.05);
+}
+
+.song-details {
+  margin: 10px 0;
+  text-align: center;
+}
+
+.song-details h2 {
+  color: #fff;
+  margin: 0 0 5px;
+  font-size: 1.5rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.song-details p {
+  color: #ccc;
+  margin: 0;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 15px 0;
+  position: relative;
+}
+
+.auto-play-indicator {
+  text-align: center;
+  margin: 10px 0;
+  padding: 5px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+  font-size: 0.8rem;
+  color: #e0e0e0;
+}
+
+.auto-play-indicator span {
+  display: inline-block;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.7; }
+  50% { opacity: 1; }
+  100% { opacity: 0.7; }
+}
+
+.control-btn {
+  background: transparent;
+  border: none;
+  width: 30px;
+  height: 30px;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+#playlistBtn {
+  position: absolute;
+  top: -0px;
+  left: 10px;
+  font-size: 1.5rem;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+  padding: 5px;
+}
+
+.control-btn:hover {
+  color: #ff9eb1;
+  transform: scale(1.1);
+}
+
+.progress-container {
+  margin: 15px 0;
+  width: 100%;
+}
+
+.progress-bar {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  margin-bottom: 5px;
+  cursor: pointer;
+  position: relative;
+}
+
+.progress {
+  height: 100%;
+  background: #ff9eb1;
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+.time-display {
+  font-size: 0.7rem;
+  color: #ccc;
+  display: flex;
+  justify-content: space-between;
+}
+
+.volume-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+#volumeSlider {
+  width: 100px;
+  cursor: pointer;
+}
+
+.playlist {
+  display: none; /* Initially hidden, will be toggled by JavaScript */
+  max-height: 150px;
+  overflow-y: auto;
+  margin: 10px 0;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.playlist.show {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.playlist h3 {
+  color: #fff;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#playlistItems {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+}
+
+#playlistItems li {
+  padding: 8px 10px;
+  margin-bottom: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#playlistItems li:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateX(5px);
+}
+
+#playlistItems li.active {
+  background: rgba(255, 158, 177, 0.3);
+  color: #fff;
+}
+
+#playlistItems li span {
+  font-size: 0.9rem;
+}
+
+#playlistItems li:last-child {
+  border-bottom: none;
+}
+
+#playlistItems li:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+#playlistItems li.active {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-weight: bold;
+}
+
+/* Lyrics section removed as requested */
+
+.navigation-buttons {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  text-align: right;
+}
+
+.nav-btn {
+  display: inline-block;
+  background: rgba(151, 0, 165, 0.938);
+  color: rgb(255, 173, 207);
+  padding: 5px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: normal;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  opacity: 0.5;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-btn:hover {
+  opacity: 1;
+  color: #ff9eb1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 500px) {
+  body {
+    padding: 10px;
+  }
+  
+  .container {
+    height: auto;
+    padding: 20px 0;
+  }
+  
+  .music-player {
+    width: 100%;
+    max-width: 95%;
+    padding: 15px;
+    margin: 0 auto;
+  }
+  
+  .album-cover {
+    width: 160px;
+    height: 160px;
+  }
+  
+  .song-details h2 {
+    font-size: 1.2rem;
+  }
+  
+  .song-details p {
+    font-size: 0.8rem;
+  }
+  
+  .control-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 0.9rem;
+  }
+  
+  .controls {
+    gap: 10px;
+  }
+  
+  h1 {
+    font-size: 0.8rem;
+  }
+}
+
+/* Small phones */
+@media (max-width: 350px) {
+  .album-cover {
+    width: 140px;
+    height: 140px;
+  }
+  
+  .controls {
+    gap: 8px;
+  }
+  
+  .control-btn {
+    width: 25px;
+    height: 25px;
+    font-size: 0.8rem;
+  }
+}

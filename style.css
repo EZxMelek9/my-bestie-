@@ -1,0 +1,260 @@
+
+@media (max-width: 600px) {
+    body {
+        background: url('bg.jpg') no-repeat center center fixed;
+        background-size: cover;
+        
+    }
+    .heart-lock-img-container {
+        width: 95vw;
+        height: 95vw;
+        max-width: 450px;
+        max-height: 450px;
+        min-width: 300px;
+        min-height: 300px;
+        margin-bottom: 15px;   
+    }
+    .heart-lock-img {
+        width: 100%;
+        height: 100%;
+    }
+    .dials-on-img {
+        gap: 6px;
+        top: 50%;
+    }
+    .dial {
+        width: 18px;
+        height: 32px;
+        padding: 1px;
+    }
+    .arrow {
+        width: 12px;
+        height: 12px;
+        font-size: 0.5rem;
+    }
+    .number {
+        font-size: 0.7rem;
+        width: 12px;
+        margin: 2px 0;
+    }
+    #unlockBtn {
+        padding: 8px 20px;
+        font-size: 0.9rem;
+        margin-top: 0px; /* Changed from 10px to 0px to move up */
+    }
+}
+/* Removing duplicate media query */
+body {
+    background: url('bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+    padding: 20px;
+    padding-top: 100px; /* Added padding to move content down */
+    box-sizing: border-box;
+}
+
+.heart-lock-img-container {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: -120px;
+}
+.heart-lock-img {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    z-index: 1;
+    filter: drop-shadow(0 8px 16px rgba(151, 149, 239, 0.5));
+    object-fit: contain;
+    border-radius: 10px;
+}
+.dials-on-img {
+    position: absolute;
+    left: 50%; /* Changed from 50% to 45% to move left */
+    top: 55%; /* Changed from 50% to 60% to move down */
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+}
+
+/* Removed duplicate .heart-lock-img-container, .heart-lock-img, .dials-on-img for clarity */
+.dials {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin-bottom: 30px;
+    margin-top: 90px;
+    gap: 12px;
+}
+.dial {
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 4px 8px 0 rgba(124, 33, 209, 0.4), 0 1px 0 #fff inset;
+    padding: 2px 2px 2px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 24px;
+    height: 60px;
+    border: 1px solid #ff79dd;
+}
+#unlockBtn {
+    background: #9795ef;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 0px; /* Changed from 15px to 0px to move up */
+    box-shadow: 0 4px 10px rgba(151, 149, 239, 0.4);
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+#unlockBtn:hover {
+    background: #f9c5d1;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(249, 197, 209, 0.5);
+}
+.arrow {
+    background: #ffffff;
+    color: #8f4444;
+    border: none;
+    border-radius: 4px;
+    width: 16px;
+    height: 16px;
+    font-size: 0.6rem;
+    cursor: pointer;
+    margin: 1px 0;
+    transition: background 0.2s, color 0.2s;
+    box-shadow: 0 2px 4px rgba(21, 21, 27, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+   
+}
+.arrow:hover {
+    background: #9253f7;
+    color: #fff;
+}
+.number {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #773444;
+    margin: 2px 0;
+    width: 16px;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(151, 149, 239, 0.2) inset;
+}
+#unlockBtn {
+    background: #9e4a5e;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0px; /* Changed from 18px to 0px to move up */
+    box-shadow: 0 2px 8px #f8a5c2;
+}
+#unlockBtn:hover {
+    background: #ee9ca7;
+}
+.error {
+    color: #ffee02;
+    text-decoration: none;
+    font-style: italic;
+    background-color: #c368ff9f;
+    margin-top: 10px;
+    min-height: 20px;
+    font-size: 0.95rem;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+/* ...animation...*/
+
+@keyframes slideDown {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -80%);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+@keyframes slideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dials-on-img {
+    /* ...existing styles... */
+    animation: slideDown 1s cubic-bezier(.77,0,.18,1) forwards;
+}
+
+#unlockBtn {
+    /* ...existing styles... */
+    animation: slideUp 1s cubic-bezier(.77,0,.18,1) forwards;
+}
+
+@keyframes lockUp {
+    0% {
+        opacity: 0;
+        transform: translateY(80px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.heart-lock-img {
+    /* ...existing styles... */
+    animation: lockUp 1s cubic-bezier(.77,0,.18,1) forwards;
+}
+.dials-on-img {
+    /* ...existing styles... */
+    animation: slideDown 2.8s cubic-bezier(.77,0,.18,1) forwards;
+}
+
+#unlockBtn {
+    /* ...existing styles... */
+    animation: slideUp 1.8s cubic-bezier(.77,0,.18,1) forwards;
+}
+
+.heart-lock-img {
+    /* ...existing styles... */
+    animation: lockUp 1.8s cubic-bezier(.77,0,.18,1) forwards;
+}

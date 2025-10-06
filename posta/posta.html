@@ -1,0 +1,139 @@
+<!DOCTYPE html> 
+<html lang="am"> 
+<head> 
+  <meta charset="utf-8" /> 
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> 
+  <title>Letter</title> 
+  <style> 
+    body{ 
+    background: url('bg.png') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+    padding: 20px;
+    padding-top: 100px; /* Added padding to move content down */
+    box-sizing: border-box;
+    } 
+    .container {
+  position: relative;
+  margin-top: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 600px; /* Ensure enough height for vertical centering */
+    }
+    .envelope{ 
+      width:280px; height:180px; 
+      background:#e6cbcf; 
+      position:relative; 
+      border:3px solid #681e1e; 
+      box-sizing:border-box; 
+      transition: transform 0.5s ease;
+      transform-style: preserve-3d;
+      transform-origin: top;
+    } 
+    .envelope.open {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+    svg.seams{ 
+      position:absolute; inset:0; width:100%; height:100%; 
+      transition: opacity 0.3s ease;
+    } 
+    .envelope.open svg.seams {
+      opacity: 0;
+    }
+    .seam-line{ 
+      stroke:#641d29; stroke-width:3; 
+    } 
+    .heart{ 
+      position:absolute; top:50%; left:50%; 
+      transform:translate(-50%,-50%); 
+      width:40px; height:36px; 
+      cursor: pointer;
+      z-index: 10;
+      transition: opacity 0.3s ease;
+    } 
+    .heart svg{ width:100%; height:100%; } 
+    .heart path{ 
+      fill:#9b1212; stroke:#9c1837; stroke-width:3;
+       
+    } 
+    .letter {
+  position: absolute;
+  left: 0;
+  right: 2000px;
+  top: -80px;
+  bottom: 0;
+  margin: auto;
+  width: 290px;
+  height: 320px;
+  background: rgb(255, 255, 255);
+  border: 2px solid #ffffff;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 50px 55px rgba(0,0,0,0.1);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  z-index: -1;
+    }
+    .envelope.open + .letter {
+      opacity: 1;
+      transform: translateY(-50px);
+      z-index: 5;
+    }
+    .letter h2 {
+      margin-top: 0;
+      color: #3a1820;
+      font-size: 1.2rem;
+    }
+    .letter p {
+      color: #333;
+      font-size: 0.9rem;
+      line-height: 1.3;
+    }
+    .signature {
+      font-style: italic;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+  </style> 
+</head>
+<body> 
+  <div class="container">
+    <div class="envelope" id="envelope"> 
+      <svg viewBox="0 0 280 180" class="seams"> 
+        <!-- draw lines exactly from each corner to center (140,90) --> 
+        <line x1="0" y1="0" x2="140" y2="90" class="seam-line" /> 
+        <line x1="280" y1="0" x2="140" y2="90" class="seam-line" /> 
+        <line x1="0" y1="180" x2="140" y2="90" class="seam-line" /> 
+        <line x1="280" y1="180" x2="140" y2="90" class="seam-line" /> 
+      </svg> 
+      <div class="heart" id="heart"> 
+        <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg"> 
+          <path d="M50 82 C 38 67, 12 54, 12 32 C 12 17 24 8 36 8 C 43 8 47 12 50 16 C 53 12 57 8 64 8 C 76 8 88 17 88 32 C 88 54 62 67 50 82 Z"/> 
+        </svg> 
+      </div> 
+    </div>
+    <div class="letter">
+      <h2>Hey bestie 💕</h2>
+      <p>I just wanted to take a moment to tell you how much you mean to me. You’re honestly such a blessing in my life, more than just a friend—you’re family. I don’t even know how I’d get through some days without your love, your advice, and your laugh that always makes everything better. You’ve been there for me in ways I’ll never forget, and I just want you to know I’ll always be here for you too, no matter what. You’re such a beautiful soul, inside and out, and I’m beyond grateful that life brought us together. </p>
+      
+      <p class="signature">Love you to pieces 🤍✨</p>
+      
+      <div class="navigation-buttons" style="margin-top: 20px;">
+      
+        <a href="../scrol/scrol.html" class="music-btn" style="display: inline-block; background: #ff4081; color: white; padding: 10px 20px; border-radius: 30px; text-decoration: none; font-weight: bold; transition: all 0.2s ease; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);">Memories</a>
+      
+      </div>
+     </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
